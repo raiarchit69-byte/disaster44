@@ -1,0 +1,74 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Disaster Preparedness — All-India Safety & Alert Platform</title>
+
+    <!-- Tai<!doctype html>
+lwind CSS (No build step required) -->
+    <script>
+      window.tailwind = { config: { darkMode: 'class' } };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Map React & Lucide Icons directly in the browser -->
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@18.3.1",
+          "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+          "lucide-react": "https://esm.sh/lucide-react@0.468.0?deps=react@18.3.1"
+        }
+      }
+    </script>
+
+    <!-- In-Browser JSX/TSX Compiler -->
+    <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+  </head>
+  <body class="bg-slate-50 text-slate-900">
+    <div id="root">
+      <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;color:#475569;">
+        Loading Disaster Preparedness Platform...
+      </div>
+    </div>
+
+    <script type="module">
+      import React from 'react';
+      import { createRoot } from 'react-dom/client';
+
+      async function startApp() {
+        const response = await fetch('./disaster_preparedness.tsx');
+        if (!response.ok) {
+          throw new Error('Could not find disaster_preparedness.tsx in the repository root.');
+        }
+
+        let sourceCode = await response.text();
+        // Automatically clean stray markdown fences if present
+        sourceCode = sourceCode
+          .replace(/^```[a-zA-Z]*\r?\n/, '')
+          .replace(/\r?\n```\s*$/, '');
+
+        const transformed = window.Babel.transform(sourceCode, {
+          presets: ['react', 'typescript'],
+          filename: 'disaster_preparedness.tsx'
+        }).code;
+
+        const blobUrl = URL.createObjectURL(
+          new Blob([transformed], { type: 'application/javascript' })
+        );
+        const appModule = await import(blobUrl);
+        const App = appModule.default;
+
+        createRoot(document.getElementById('root')).render(React.createElement(App));
+      }
+
+      startApp().catch((err) => {
+        document.getElementById('root').innerHTML =
+          '<div style="max-width:600px;margin:40px auto;padding:20px;border-radius:12px;background:#fef2f2;color:#991b1b;font-family:system-ui,sans-serif;">' +
+          '<strong>App Startup Error:</strong><pre style="white-space:pre-wrap;margin-top:8px;">' +
+          err.message +
+          '</pre></div>';
+      });
+    </script>
+  </body>
+</html>
